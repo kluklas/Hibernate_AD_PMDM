@@ -7,11 +7,11 @@ class Producto(
     var id: UUID?,
     var nombre: String,
     var descripcion: String,
-    var categoriaId: UUID,
+    var categoriaId: String,
     var precio: BigDecimal,
     var activo: Boolean = false,
 
-) {
+    ) {
 
 
     override fun toString(): String {

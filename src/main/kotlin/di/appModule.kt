@@ -5,8 +5,15 @@ import ies.sequeros.dam.ad.orm.application.categorias.DeleteCategoriaUseCase
 import ies.sequeros.dam.ad.orm.application.categorias.GetAllCategoriaUseCase
 import ies.sequeros.dam.ad.orm.application.categorias.GetCategoriaUseCase
 import ies.sequeros.dam.ad.orm.application.categorias.UpdateCategoriaUseCase
+import ies.sequeros.dam.ad.orm.application.productos.AddProductoUseCase
+import ies.sequeros.dam.ad.orm.application.productos.DeleteProductoUseCase
+import ies.sequeros.dam.ad.orm.application.productos.GetAllProductoUseCase
+import ies.sequeros.dam.ad.orm.application.productos.GetProductoUseCase
+import ies.sequeros.dam.ad.orm.application.productos.UpdateProductoUseCase
 import ies.sequeros.dam.ad.orm.domain.ICategoriaRepository
+import ies.sequeros.dam.ad.orm.domain.IProductoRepository
 import ies.sequeros.dam.ad.orm.infraestructure.repositories.JPACategoriaRepository
+import ies.sequeros.dam.ad.orm.infraestructure.repositories.JPAProductoRepository
 import jakarta.persistence.EntityManagerFactory
 import jakarta.persistence.Persistence
 import org.koin.dsl.module
@@ -29,4 +36,12 @@ val appModulo = module {
     factory { UpdateCategoriaUseCase(get()) }
     factory { DeleteCategoriaUseCase(get()) }
     factory { GetAllCategoriaUseCase(get()) }
+
+    single<IProductoRepository> { JPAProductoRepository(get()) }
+    //infiere que los casos de uso necesitan un IProductoRepository y lo inyecta
+    factory { GetProductoUseCase(get()) }
+    factory { AddProductoUseCase(get()) }
+    factory { UpdateProductoUseCase(get()) }
+    factory { DeleteProductoUseCase(get()) }
+    factory { GetAllProductoUseCase(get()) }
 }
